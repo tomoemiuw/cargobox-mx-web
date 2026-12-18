@@ -1,0 +1,274 @@
+/* Cargobox /proyectos/ — tarjeta y detalle medidos en roxboxcontainers.com (2026-11-27). */
+.cbx-proy{
+  --cbx-cyan:#3CB4E5;
+  --cbx-ink:#000000;
+  --cbx-muted:#555555;
+  --cbx-card-shadow:0 30px 60px -30px rgb(0, 0, 0);
+  --cbx-btn-shadow:0 4px 18px -4px rgba(0, 0, 0, .6);
+  --cbx-ease:cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  --cbx-zoom-ease:cubic-bezier(0.57, 0.21, 0.69, 1);
+  font-family:Montserrat, sans-serif;
+  color:var(--cbx-ink);
+  background:#fff;
+}
+.cbx-proy *,.cbx-proy *::before,.cbx-proy *::after{box-sizing:border-box}
+
+/* Listing intro */
+.cbx-proy-hero{padding:40px 20px 12px;text-align:center;background:#fff}
+.cbx-proy-hero .cbx-proy-kicker{
+  margin:0 0 8px;font-size:17px;line-height:1.2;font-weight:700;color:var(--cbx-cyan);
+  text-transform:none;letter-spacing:0;
+}
+.cbx-proy-hero h1{
+  margin:0 0 10px;font-size:32px;line-height:1.15;font-weight:700;
+  letter-spacing:0;text-transform:none;color:var(--cbx-ink);
+}
+.cbx-proy-hero p{margin:0 auto;max-width:36em;font-size:15px;line-height:1.55;color:var(--cbx-muted)}
+
+/* 1 col mobile / 2 col desktop. At 1280 Roxbox is always 2; never 3. */
+.cbx-proy-list{padding:20px 16px 64px;background:#fff;max-width:1280px;margin:0 auto}
+.cbx-cards{display:grid;grid-template-columns:1fr;gap:40px}
+
+.cbx-card{
+  display:block;background:#fff;text-decoration:none;color:inherit;
+  box-shadow:var(--cbx-card-shadow);
+  overflow:visible;
+  cursor:pointer;
+}
+.cbx-card:hover,.cbx-card:focus{outline:none;box-shadow:var(--cbx-card-shadow);text-decoration:none;color:inherit}
+
+.cbx-card-imgwrap{
+  display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:#ddd;cursor:pointer;
+}
+.cbx-card-imgwrap img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transition:none;filter:none;cursor:pointer;
+}
+.cbx-card:hover .cbx-card-imgwrap img{filter:none;transform:none;opacity:1}
+
+/* Text block flush under the photo, inset ~90% / 27px like Roxbox .uncont */
+.cbx-card-body{
+  display:block;
+  padding:36px 27px 36px;
+  text-align:center;
+  background:#fff;
+}
+.cbx-card-title{
+  display:block;margin:0;font-family:Montserrat, sans-serif;
+  font-size:24px;line-height:28.8px;font-weight:600;
+  text-transform:none;letter-spacing:normal;color:#000;text-align:inherit;
+  cursor:pointer;
+}
+.cbx-card-desc{
+  display:block;margin:0;font-family:Montserrat, sans-serif;
+  font-size:24px;line-height:28.8px;font-weight:700;font-style:italic;
+  color:var(--cbx-cyan);text-transform:none;letter-spacing:normal;text-align:inherit;
+}
+.cbx-card-client{
+  display:block;margin:18px 0 0;font-family:Montserrat, sans-serif;
+  font-size:24px;line-height:28.8px;font-weight:500;font-style:italic;
+  color:#000;text-transform:none;letter-spacing:normal;text-align:inherit;
+}
+.cbx-card-btn{
+  display:inline-block;
+  margin-top:36px;
+  background:var(--cbx-cyan);
+  color:#000;
+  font-family:Montserrat, sans-serif;
+  font-size:16px;font-weight:600;font-style:normal;
+  letter-spacing:normal;line-height:normal;
+  text-decoration:none;text-transform:capitalize;
+  border:1px solid var(--cbx-cyan);
+  border-radius:2px;
+  padding:13px 31px;
+  box-shadow:var(--cbx-btn-shadow);
+  cursor:pointer;
+  transition:color .2s var(--cbx-ease), background-color .2s var(--cbx-ease), border-color .2s var(--cbx-ease);
+}
+.cbx-card-btn:hover,
+.cbx-card-btn:focus{
+  color:var(--cbx-cyan);
+  background:transparent;
+  background-color:transparent;
+  border:1px solid var(--cbx-cyan);
+  text-decoration:underline;
+  text-decoration-color:var(--cbx-cyan);
+  box-shadow:var(--cbx-btn-shadow);
+}
+
+/* Detail page */
+.cbx-detail-band{
+  background:#000;color:#fff;padding:28px 20px 24px;text-align:left;
+}
+.cbx-detail-band .cbx-detail-kicker{
+  margin:0 0 8px;font-size:15px;font-weight:700;color:var(--cbx-cyan, #3CB4E5);
+  text-transform:none;
+}
+.cbx-detail-band h1{
+  margin:0;font-size:28px;line-height:1.15;font-weight:700;
+  color:#fff;text-transform:none;letter-spacing:0;
+}
+.cbx-detail-hero{width:100%;background:#111}
+.cbx-detail-hero img{display:block;width:100%;height:auto;max-height:none;object-fit:cover;aspect-ratio:4/3;cursor:default}
+.cbx-detail-info{
+  background:#fff;
+  box-shadow:var(--cbx-card-shadow);
+  padding:36px 27px 36px;
+  max-width:1100px;
+  margin:-4px auto 0;
+}
+.cbx-detail-info .cbx-card-title{
+  text-align:left;font-size:24px;line-height:28.8px;
+}
+.cbx-detail-info .cbx-card-desc{text-align:left;margin:0}
+.cbx-detail-info .cbx-card-client{text-align:left}
+.cbx-detail-main{max-width:1100px;margin:0 auto;padding:32px 20px 72px}
+.cbx-facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px;padding:0;list-style:none}
+.cbx-facts li{border:1px solid #e6e6e6;padding:8px 10px;font-size:13px}
+.cbx-facts strong{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#555;margin-bottom:2px}
+.cbx-detail-copy{font-size:15px;line-height:1.65;color:#222}
+.cbx-detail-copy p{margin:0 0 1em}
+.cbx-detail-gallery{display:grid;grid-template-columns:1fr;gap:16px;margin:28px 0}
+.cbx-detail-gallery a.cbx-zoom,
+.cbx-detail-gallery .cbx-zoom{
+  display:block;overflow:hidden;cursor:pointer;background:#ddd;
+}
+.cbx-detail-gallery img,
+.cbx-detail-gallery a.cbx-zoom img{
+  display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd;
+  transform:scale(1);
+  transition:transform .3s var(--cbx-zoom-ease);
+  cursor:pointer;
+}
+@media (hover:hover){
+  .cbx-detail-gallery a.cbx-zoom:hover img,
+  .cbx-detail-gallery .cbx-zoom:hover img{
+    transform:scale(1.05);
+  }
+}
+.cbx-detail-actions{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.cbx-detail-actions a{
+  display:block;text-align:center;text-decoration:none;font-weight:700;
+  letter-spacing:.04em;padding:12px 16px;font-size:13px;
+}
+.cbx-btn-cyan,.cbx-btn-dark{
+  transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,-webkit-text-fill-color .2s ease;
+  text-decoration:none;
+}
+.cbx-btn-cyan{background:#3CB4E5;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.cbx-btn-cyan:hover,.cbx-btn-cyan:focus,.cbx-btn-cyan:focus-visible,.cbx-btn-cyan:active{
+  background:#1276B4 !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  text-decoration:none;
+}
+.cbx-btn-dark{background:#111;color:#fff}
+.cbx-btn-dark:hover,.cbx-btn-dark:focus,.cbx-btn-dark:focus-visible,.cbx-btn-dark:active{
+  background:#000 !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  text-decoration:none;
+}
+.cbx-back{display:inline-block;margin:0 0 16px;color:#111;font-size:13px;font-weight:600}
+
+/* lightGallery-like lightbox (measured: .lg-outer + prev/next/close) */
+.cbx-lbox{position:fixed;inset:0;z-index:4000;display:none;background:rgba(0,0,0,.92)}
+.cbx-lbox.is-open{display:block}
+.cbx-lbox-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:56px 72px 72px}
+.cbx-lbox-stage img{max-width:100%;max-height:100%;object-fit:contain;cursor:default}
+.cbx-lbox-close,.cbx-lbox-prev,.cbx-lbox-next{
+  position:absolute;background:transparent;border:0;color:#fff;cursor:pointer;
+  font-size:36px;line-height:1;width:56px;height:56px;padding:0;z-index:2;
+}
+.cbx-lbox-close{top:8px;right:8px;font-size:40px}
+.cbx-lbox-prev{left:8px;top:50%;margin-top:-28px}
+.cbx-lbox-next{right:8px;top:50%;margin-top:-28px}
+.cbx-lbox-close:hover,.cbx-lbox-prev:hover,.cbx-lbox-next:hover{color:var(--cbx-cyan)}
+
+@media (min-width:850px){
+  .cbx-proy-hero{padding:56px 24px 16px}
+  .cbx-proy-hero h1{font-size:42px}
+  .cbx-proy-list{padding:28px 32px 80px}
+  .cbx-cards{grid-template-columns:1fr 1fr;gap:48px 36px}
+  .cbx-card-body{text-align:left;padding:36px 27px 36px}
+  .cbx-card-title{font-size:36px;line-height:43.2px;text-align:left}
+  .cbx-card-desc,.cbx-card-client{text-align:left}
+  .cbx-detail-band{padding:36px 40px 28px}
+  .cbx-detail-band h1{font-size:40px}
+  .cbx-detail-hero img{aspect-ratio:16/9;object-fit:cover}
+  .cbx-detail-info{padding:36px 40px;max-width:1100px}
+  .cbx-detail-info .cbx-card-title{font-size:36px;line-height:43.2px}
+  .cbx-detail-main{padding:40px 40px 96px}
+  .cbx-detail-gallery{grid-template-columns:1fr 1fr;gap:20px 36px}
+  .cbx-detail-actions{flex-direction:row;flex-wrap:wrap}
+  .cbx-detail-actions a{flex:1 1 220px}
+}
+
+/* ===== Galería del proyecto: mosaico irregular (medido en roxboxcontainers.com / Sharky's Beach Bar, 2026-12-05) ===== */
+/* Detalle: el bloque de texto cierra antes de la galería; los botones van después. */
+.cbx-detail-main:not(.cbx-detail-main--end){padding-bottom:40px}
+.cbx-detail-main--end{padding-top:40px}
+.cbx-detail-main--end .cbx-detail-actions{margin-top:0}
+
+/* Sección negra solo detrás de las fotos, de borde a borde (Roxbox: rgb(20,22,24)). */
+.cbx-gallery-section{background:#141618;color:#eaeaea;padding:40px 20px 48px;width:100%}
+.cbx-gallery-inner{max-width:none;margin:0 auto}
+.cbx-gallery-title{
+  margin:0 0 18px;padding:0;font-family:Montserrat,sans-serif;font-weight:700;
+  font-size:33.3px;line-height:1.1;letter-spacing:normal;text-transform:uppercase;
+  color:#3CB4E5;text-align:left;
+}
+.cbx-gallery-wrap{container-type:inline-size;width:100%}
+
+/* Rejilla: 2 columnas en móvil, 12 en escritorio; todas las celdas se rellenan (sin huecos). */
+.cbx-detail-gallery.cbx-mosaic{
+  display:grid;margin:0;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  grid-auto-rows:calc((50cqw - 4px) * .95);
+  grid-auto-flow:row;
+}
+.cbx-detail-gallery.cbx-mosaic>*{min-width:0;min-height:0}
+.cbx-detail-gallery.cbx-mosaic a.cbx-zoom,
+.cbx-detail-gallery.cbx-mosaic .cbx-zoom{
+  display:block;position:relative;overflow:hidden;background:#1d2022;border-radius:0;box-shadow:none;
+  cursor:pointer;
+}
+.cbx-detail-gallery.cbx-mosaic img,
+.cbx-detail-gallery.cbx-mosaic a.cbx-zoom img{
+  display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center;
+  background:#1d2022;border-radius:0;box-shadow:none;cursor:pointer;
+}
+@media (min-width:850px){
+  .cbx-gallery-section{padding:48px 35px 56px}
+  .cbx-gallery-title{font-size:50px;margin-bottom:18px}
+  .cbx-detail-gallery.cbx-mosaic{
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:10px;
+    grid-auto-rows:calc(23.5cqw);
+  }
+  .cbx-detail-main:not(.cbx-detail-main--end){padding-bottom:48px}
+  .cbx-detail-main--end{padding-top:48px}
+}
+
+/* Hover (solo escritorio con puntero): copia exacta de Roxbox
+   - imagen: scale(1.05), transform .3s cubic-bezier(.57,.21,.69,1)
+   - velo: rgb(20,22,24) al 50 %, opacity 0→1, .2s ease-in-out con retardo de 150 ms al entrar
+   - sin icono */
+@media (hover:hover){
+  .cbx-detail-gallery.cbx-mosaic a.cbx-zoom img{
+    backface-visibility:hidden;
+    transition-property:transform,filter,opacity;
+    transition-duration:.3s;
+    transition-timing-function:cubic-bezier(0.57, 0.21, 0.69, 1);
+  }
+  .cbx-detail-gallery.cbx-mosaic a.cbx-zoom::after{
+    content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;
+    background:rgb(20,22,24);opacity:0;pointer-events:none;
+    transition:opacity .2s ease-in-out;
+  }
+  .cbx-detail-gallery.cbx-mosaic a.cbx-zoom:hover img,
+  .cbx-detail-gallery.cbx-mosaic a.cbx-zoom:focus img{transform:scale(1.05,1.05)}
+  .cbx-detail-gallery.cbx-mosaic a.cbx-zoom:hover::after,
+  .cbx-detail-gallery.cbx-mosaic a.cbx-zoom:focus::after{opacity:.5;transition-delay:150ms}
+}
