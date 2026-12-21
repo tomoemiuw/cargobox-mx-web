@@ -440,3 +440,124 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* Google Ads: etiquetado automático de mensajes de WhatsApp cuando la visita viene de un anuncio.
+   Detecta gclid / gbraid / wbraid / gad_source (o utm_source=google + utm_medium de pago),
+   recuerda el origen en sessionStorage durante la navegación y agrega la nota al texto precargado
+   de cualquier enlace wa.me, botón Joinchat o formulario que abra WhatsApp. No altera el conteo de conversiones. */
+(function () {
+  "use strict";
+  var STORAGE_KEY = "cbx_from_gads";
+  var WA_HOST = /^(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)$/i;
+  var DEFAULT_MSG = "Hola, vi su anuncio en Google y quiero más información sobre Cargobox.";
+  var TAG_LINE = "(Llegué por su anuncio en Google)";
+
+  function detectFromUrl() {
+    try {
+      var qs = new URLSearchParams(window.location.search || "");
+      if (qs.get("gclid") || qs.get("gbraid") || qs.get("wbraid") || qs.get("gad_source")) return true;
+      var src = String(qs.get("utm_source") || "").toLowerCase();
+      var med = String(qs.get("utm_medium") || "").toLowerCase();
+      if (src === "google" && /(cpc|ppc|paid|pmax|ads)/i.test(med)) return true;
+    } catch (err) {}
+    return false;
+  }
+
+  function isFromGoogleAds() {
+    if (detectFromUrl()) {
+      try { window.sessionStorage.setItem(STORAGE_KEY, "1"); } catch (err) {}
+      return true;
+    }
+    try {
+      return window.sessionStorage.getItem(STORAGE_KEY) === "1";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function tagMessage(msg) {
+    var clean = String(msg || "").trim();
+    if (!clean) return DEFAULT_MSG;
+    if (/anuncio en google|google ads/i.test(clean)) return clean;
+    return clean + "\n\n" + TAG_LINE;
+  }
+
+  function tagWaUrl(rawUrl) {
+    try {
+      var u = new URL(rawUrl, window.location.href);
+      if ((u.protocol !== "https:" && u.protocol !== "http:") || !WA_HOST.test(u.hostname)) return rawUrl;
+      u.searchParams.set("text", tagMessage(u.searchParams.get("text")));
+      return u.toString();
+    } catch (err) {
+      return rawUrl;
+    }
+  }
+
+  if (!isFromGoogleAds()) return;
+
+  /* 1. Enlaces directos <a href="https://wa.me/..."> */
+  function patchLinks() {
+    try {
+      var links = document.querySelectorAll("a[href]");
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        if ((a.protocol === "https:" || a.protocol === "http:") && WA_HOST.test(a.hostname)) {
+          a.href = tagWaUrl(a.href);
+        }
+      }
+    } catch (err) {}
+  }
+
+  /* 2. Widget flotante Joinchat: actualiza data-settings y el evento joinchat:open */
+  function patchJoinchat() {
+    try {
+      var nodes = document.querySelectorAll(".joinchat[data-settings]");
+      for (var i = 0; i < nodes.length; i++) {
+        var raw = nodes[i].getAttribute("data-settings");
+        if (!raw) continue;
+        var cfg = JSON.parse(raw);
+        if (cfg && typeof cfg === "object") {
+          cfg.message_send = tagMessage(cfg.message_send);
+          nodes[i].setAttribute("data-settings", JSON.stringify(cfg));
+        }
+      }
+    } catch (err) {}
+  }
+
+  document.addEventListener("joinchat:open", function (e) {
+    try {
+      if (e && e.detail && typeof e.detail.link === "string") {
+        e.detail.link = tagWaUrl(e.detail.link);
+      }
+    } catch (err) {}
+  }, true);
+
+  document.addEventListener("click", function (e) {
+    try {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (a && (a.protocol === "https:" || a.protocol === "http:") && WA_HOST.test(a.hostname)) {
+        a.href = tagWaUrl(a.href);
+      }
+    } catch (err) {}
+  }, true);
+
+  /* 3. Formularios (home y /contacto/) que abren WhatsApp con window.open */
+  try {
+    var origOpen = window.open;
+    if (typeof origOpen === "function") {
+      window.open = function (url) {
+        var args = Array.prototype.slice.call(arguments);
+        if (typeof url === "string") args[0] = tagWaUrl(url);
+        return origOpen.apply(this, args);
+      };
+    }
+  } catch (err) {}
+
+  function boot() {
+    patchJoinchat();
+    patchLinks();
+  }
+  patchJoinchat();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
