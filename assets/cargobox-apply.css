@@ -1175,3 +1175,18 @@ html.cbx-cookie-banner .joinchat {
   .cb-certificates__list li:nth-child(1) img { max-width: 92%; }
   .cb-certificates__list li:nth-child(5) img { max-height: 80px; }
 }
+
+/* Borrador Renta 17-12-2026: con el nuevo enlace "Renta", entre 950 y 1019 px el menú
+   de escritorio pasaba a dos líneas. En ese rango se reduce un poco el espacio lateral
+   de cada enlace. Fuera de ese rango (incluido 1440 px) no cambia nada. */
+@media (min-width: 950px) and (max-width: 1019px) {
+  #header .header-nav-main > li > a,
+  #header .header-nav > li > a,
+  #header .nav-right > li > a,
+  #header .header-nav-main.nav > li > a {
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+  }
+  #header .header-nav-main > li:last-child > a,
+  #header .nav-right > li:last-child > a { padding-right: 0 !important; }
+}
